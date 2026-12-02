@@ -15,12 +15,25 @@ RC_FILE = app.rc
 CONFIG(release, debug|release) {
     #This is a release build
     SUBFOLDER = "release"
+    DEPLOY_MODE = --release
 } else {
     #This is a debug build
     SUBFOLDER = "debug"
+    DEPLOY_MODE = --debug
 }
 
-QMAKE_POST_LINK += mt -nologo -manifest $$shell_quote($$PWD/manifest.xml) -outputresource:$$shell_quote($$OUT_PWD/$$SUBFOLDER/$$TARGET".exe") $$escape_expand(\n\t)
+# Executable goes here; intermediate build files stay in debug/ or release/
+DESTDIR     = $$OUT_PWD/bin/$$SUBFOLDER
+OBJECTS_DIR = $$OUT_PWD/$$SUBFOLDER/obj
+MOC_DIR     = $$OUT_PWD/$$SUBFOLDER/moc
+RCC_DIR     = $$OUT_PWD/$$SUBFOLDER/rcc
+UI_DIR      = $$OUT_PWD/$$SUBFOLDER/ui
+
+EXE_PATH    = $$shell_quote($$shell_path($$DESTDIR/$${TARGET}.exe))
+WINDEPLOYQT = $$shell_quote($$shell_path($$[QT_INSTALL_BINS]/windeployqt.exe))
+
+QMAKE_POST_LINK += mt -nologo -manifest $$shell_quote($$shell_path($$PWD/manifest.xml)) -outputresource:$$EXE_PATH $$escape_expand(\n\t)
+QMAKE_POST_LINK += $$WINDEPLOYQT $$DEPLOY_MODE --no-translations $$EXE_PATH $$escape_expand(\n\t)
 
 # The following define makes your compiler emit warnings if you use
 # any feature of Qt which has been marked as deprecated (the exact warnings

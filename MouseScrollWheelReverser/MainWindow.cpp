@@ -32,6 +32,7 @@ MainWindow::MainWindow(QWidget *parent) :
 {
     ui->setupUi(this);
 
+    setWindowTitle("MousScrollWheelReverser");
     setWindowIcon(QIcon(":/images/app_icon.svg"));
     ui->mainToolBar->setIconSize(QSize(48, 48));
 
@@ -496,7 +497,11 @@ void MainWindow::about()
 {
     QMessageBox msgBox;
     msgBox.setText(tr("<b>MouseScrollWheelReverser</b>"));
-    msgBox.setInformativeText(tr("This application edits the registry to allow the direction of the scroll wheel to be reversed.\nA restart is required for it to take effect\nCopyright William Sellers 2022.\nReleased under GPL v3."));
+    msgBox.setInformativeText(tr("This application edits the registry to allow the direction of the scroll wheel to be reversed.\n"
+                                 "A restart is required for it to take effect\n"
+                                 "Copyright William Sellers 2022.\n"
+                                 "Released under GPL v3.\n"
+                                 "Source code available at https://github.com/wol101/MouseScrollWheelReverser"));
     msgBox.setStandardButtons(QMessageBox::Ok);
     msgBox.setDefaultButton(QMessageBox::Ok);
     msgBox.setIconPixmap(QIcon(":/images/app_icon.svg").pixmap(QSize(256, 256))); // going via a QIcon means the scaling happens before the conversion to a pixmap
